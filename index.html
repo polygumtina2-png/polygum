@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>فرم بریف پروژه پلی‌گام</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-soft: #fafbfc;
+      --text: #20242a;
+      --muted: #6d7580;
+      --line: #e2e6ea;
+      --line-strong: #d3d8de;
+      --brand: #ffc21a;
+      --brand-dark: #c99500;
+      --charcoal: #292e35;
+      --danger: #b93832;
+      --success: #147747;
+      --warning-bg: #fff8da;
+      --shadow: 0 18px 55px rgba(31, 35, 40, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+      line-height: 1.85;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 38px 16px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: 24px 24px 0 0;
+      padding: 26px 30px 22px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo-box {
+      flex: 0 0 160px;
+      width: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo {
+      display: block;
+      max-width: 100%;
+      max-height: 90px;
+      object-fit: contain;
+    }
+
+    .hero-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--brand-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      font-size: 29px;
+      line-height: 1.5;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .progress-panel {
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      padding: 17px 30px 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: #4f5660;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 7px;
+      overflow: hidden;
+      background: #edf0f2;
+      border-radius: 999px;
+    }
+
+    .progress-bar {
+      width: 25%;
+      height: 100%;
+      background: var(--brand);
+      transition: width 180ms ease;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 0;
+      border-radius: 0 0 24px 24px;
+      padding: 32px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .section-heading {
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.6;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: #30363d;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .required {
+      margin-right: 2px;
+      color: var(--danger);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 13px;
+      outline: none;
+      background: var(--surface-soft);
+      padding: 14px 15px;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.95;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9aa1aa;
+      opacity: 1;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--brand-dark);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(255, 194, 26, 0.15);
+    }
+
+    .hint {
+      margin-top: 1px;
+      color: #858d97;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid #edf0f2;
+    }
+
+    button {
+      min-width: 130px;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 150ms ease, background 150ms ease;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .btn-primary {
+      background: var(--charcoal);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1e2227;
+    }
+
+    .btn-secondary {
+      background: #f0f2f4;
+      color: #3e454d;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e6e9ec;
+    }
+
+    .btn-submit {
+      background: var(--brand);
+      color: #222;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: #efb500;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 22px;
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.9;
+    }
+
+    .form-status.show {
+      display: block;
+    }
+
+    .form-status.loading {
+      color: #6b5500;
+      background: var(--warning-bg);
+      border: 1px solid #efd979;
+    }
+
+    .form-status.success {
+      color: var(--success);
+      background: #edf8f2;
+      border: 1px solid #bde3cd;
+    }
+
+    .form-status.error {
+      color: var(--danger);
+      background: #fff1f0;
+      border: 1px solid #efc2be;
+    }
+
+    .footer-note {
+      margin: 18px 0 0;
+      text-align: center;
+      color: #8b929a;
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 0;
+      }
+
+      .hero,
+      form {
+        border-radius: 0;
+      }
+
+      .hero,
+      .progress-panel,
+      form {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .hero-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .logo-box {
+        flex-basis: auto;
+        width: 140px;
+        justify-content: flex-start;
+      }
+
+      .logo {
+        max-height: 72px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .actions {
+        flex-direction: column-reverse;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="shell">
+
+      <header class="hero">
+        <div class="hero-top">
+          <div class="logo-box" id="logoBox">
+            <img
+              class="logo"
+              src="./polygam-logo.png"
+              alt="لوگوی پلی‌گام"
+              id="polygamLogo"
+            />
+          </div>
+
+          <div class="hero-copy">
+            <div class="eyebrow">سامانه داخلی ثبت پروژه</div>
+            <h1>فرم بریف پروژه پلی‌گام</h1>
+            <p>
+              اطلاعات پروژه را دقیق و واقعی وارد کنید. خروجی این فرم مستقیماً
+              به‌عنوان خوراک مدل نویسنده استفاده می‌شود.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section class="progress-panel" aria-label="پیشرفت فرم">
+        <div class="progress-meta">
+          <span id="stepLabel">مرحله ۱ از ۴</span>
+          <span id="stepTitle">اطلاعات پایه پروژه</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </section>
+
+      <form id="projectForm" novalidate>
+
+        <section class="step active" data-title="اطلاعات پایه پروژه">
+          <div class="section-heading">
+            <h2>اطلاعات پایه پروژه</h2>
+            <p>اطلاعات شناسایی، حوزه فعالیت و مقیاس کلی پروژه را وارد کنید.</p>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label for="project_name">نام پروژه <span class="required">*</span></label>
+              <input
+                id="project_name"
+                name="project_name"
+                required
+                autocomplete="off"
+                placeholder="مثال: آب‌بندی گالری سد آغ‌چای خوی"
+              />
+            </div>
+
+            <div class="field">
+              <label for="location">موقعیت پروژه <span class="required">*</span></label>
+              <input
+                id="location"
+                name="location"
+                required
+                autocomplete="off"
+                placeholder="مثال: استان آذربایجان غربی، شهرستان خوی"
+              />
+            </div>
+
+            <div class="field">
+              <label for="industry">نوع پروژه / صنعت <span class="required">*</span></label>
+              <input
+                id="industry"
+                name="industry"
+                required
+                autocomplete="off"
+                placeholder="مثال: سدسازی و زیرساخت‌های آبی"
+              />
+            </div>
+
+            <div class="field">
+              <label for="project_scale">مقیاس / حجم پروژه</label>
+              <input
+                id="project_scale"
+                name="project_scale"
+                autocomplete="off"
+                placeholder="مثال: ۲۱۰ متر درز انبساطی و ۸۰ متر ترک سازه‌ای"
+              />
+            </div>
+
+            <div class="field full">
+              <label for="services">خدمات ارائه‌شده توسط پلی‌گام <span class="required">*</span></label>
+              <textarea
+                id="services"
+                name="services"
+                required
+                placeholder="مثال: طراحی و اجرای سیستم آب‌بندی درزهای انبساطی و ترک‌های موجود در گالری سد"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="environment">شرایط محیطی پروژه</label>
+              <textarea
+                id="environment"
+                name="environment"
+                placeholder="مثال: محیط مرطوب، حضور آب، فضای بسته گالری و محدودیت دسترسی"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <span></span>
+            <button type="button" class="btn-primary next">مرحله بعد</button>
+          </div>
+        </section>
+
+        <section class="step" data-title="مسئله و شرایط پروژه">
+          <div class="section-heading">
+            <h2>مسئله و شرایط پروژه</h2>
+            <p>وضعیت پیش از اجرا، مشکل اصلی و محدودیت‌های پروژه را شرح دهید.</p>
+          </div>
+
+          <div class="grid">
+            <div class="field full">
+              <label for="main_problem">مشکل اصلی پروژه <span class="required">*</span></label>
+              <textarea
+                id="main_problem"
+                name="main_problem"
+                required
+                placeholder="مثال: حضور آب و نشتی از محل درزهای حرکتی و ترک‌های موجود در گالری سد"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="risk_of_not_solving">ریسک یا تبعات عدم حل مشکل</label>
+              <textarea
+                id="risk_of_not_solving"
+                name="risk_of_not_solving"
+                placeholder="مثال: اختلال در سرویس، بازرسی و بهره‌برداری ایمن از گالری و تونل‌های دسترسی"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="previous_condition">وضعیت پروژه قبل از ورود پلی‌گام</label>
+              <textarea
+                id="previous_condition"
+                name="previous_condition"
+                placeholder="مثال: نشتی از درزهای انبساطی و ترک‌های سازه‌ای مشاهده می‌شد"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="execution_challenges">چالش‌ها و محدودیت‌های اجرایی پروژه</label>
+              <textarea
+                id="execution_challenges"
+                name="execution_challenges"
+                placeholder="مثال: اجرای عملیات روی سازه موجود، حضور آب، محدودیت دسترسی و فضای بسته"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary prev">مرحله قبل</button>
+            <button type="button" class="btn-primary next">مرحله بعد</button>
+          </div>
+        </section>
+
+        <section class="step" data-title="راهکار و اجرای فنی">
+          <div class="section-heading">
+            <h2>راهکار و اجرای فنی</h2>
+            <p>سیستم انتخابی، منطق انتخاب و نحوه اجرای پروژه را وارد کنید.</p>
+          </div>
+
+          <div class="grid">
+            <div class="field full">
+              <label for="selected_system">سیستم یا گروه محصول انتخاب‌شده <span class="required">*</span></label>
+              <textarea
+                id="selected_system"
+                name="selected_system"
+                required
+                placeholder="مثال: سیستم تزریق پلیمری به همراه واتراستاپ هیدروفیلی و ماستیک پلی‌یورتان"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="reason_for_selection">دلیل انتخاب محصول / سیستم</label>
+              <textarea
+                id="reason_for_selection"
+                name="reason_for_selection"
+                placeholder="مثال: امکان آب‌بندی ترک‌ها و درزهای فعال و بازگرداندن عملکرد آب‌بندی سازه"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="technical_layers">مشخصات فنی لایه‌ها یا اجزای سیستم</label>
+              <textarea
+                id="technical_layers"
+                name="technical_layers"
+                placeholder="مثال:
+تزریق رزین 1P-AQUAFIN
+اجرای Rod Backing
+اجرای واتراستاپ هیدروفیلی CJ13
+اجرای ماستیک پلی‌یورتان PU-1000
+تزریق نهایی رزین 4P-AQUAFIN"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="execution_method">روش اجرای کلی</label>
+              <textarea
+                id="execution_method"
+                name="execution_method"
+                placeholder="مثال: تزریق رزین در ترک‌ها و اجرای سیستم چندمرحله‌ای آب‌بندی درزهای انبساطی"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="execution_steps">مراحل اصلی اجرا به ترتیب</label>
+              <textarea
+                id="execution_steps"
+                name="execution_steps"
+                placeholder="مثال:
+۱- تخلیه و آماده‌سازی درز
+۲- سوراخ‌کاری و نصب پکر
+۳- تزریق رزین
+۴- اجرای Rod Backing
+۵- اجرای واتراستاپ
+۶- اجرای ماستیک
+۷- تزریق نهایی"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="special_equipment">تجهیزات یا روش‌های خاص استفاده‌شده</label>
+              <textarea
+                id="special_equipment"
+                name="special_equipment"
+                placeholder="مثال: پکر تزریق، پمپ تزریق تحت فشار و تجهیزات آماده‌سازی سطح"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary prev">مرحله قبل</button>
+            <button type="button" class="btn-primary next">مرحله بعد</button>
+          </div>
+        </section>
+
+        <section class="step" data-title="نتایج و دستاوردها">
+          <div class="section-heading">
+            <h2>نتایج و دستاوردها</h2>
+            <p>نتیجه اجرا و دستاوردهای قابل استناد پروژه را ثبت کنید.</p>
+          </div>
+
+          <div class="grid">
+            <div class="field full">
+              <label for="results_after_execution">نتایج و عملکرد پس از اجرا <span class="required">*</span></label>
+              <textarea
+                id="results_after_execution"
+                name="results_after_execution"
+                required
+                placeholder="مثال: آب‌بندی موضعی انجام شد و نشتی در محدوده هدف کنترل شد"
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="achievement_1">دستاورد کلیدی اول</label>
+              <input
+                id="achievement_1"
+                name="achievement_1"
+                autocomplete="off"
+                placeholder="مثال: آب‌بندی ۲۱۰ متر درز انبساطی"
+              />
+            </div>
+
+            <div class="field full">
+              <label for="achievement_2">دستاورد کلیدی دوم</label>
+              <input
+                id="achievement_2"
+                name="achievement_2"
+                autocomplete="off"
+                placeholder="مثال: آب‌بندی ۸۰ متر ترک سازه‌ای"
+              />
+            </div>
+
+            <div class="field full">
+              <label for="achievement_3">دستاورد کلیدی سوم</label>
+              <input
+                id="achievement_3"
+                name="achievement_3"
+                autocomplete="off"
+                placeholder="مثال: اجرای یک سیستم چندمرحله‌ای برای کنترل نشتی"
+              />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary prev">مرحله قبل</button>
+            <button type="submit" class="btn-submit">ثبت پروژه</button>
+          </div>
+        </section>
+
+        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <p class="footer-note">Polygam Internal Project Brief</p>
+    </div>
+  </main>
+
+  <script>
+    const WEBHOOK_URL =
+      "https://n8n.Jonoobai.com/webhook-test/polygam-project-brief";
+
+    const DRAFT_STORAGE_KEY = "polygam-project-form-draft-v1";
+
+    const QUESTION_MAP = [
+      ["project_name", "نام پروژه"],
+      ["location", "موقعیت پروژه"],
+      ["industry", "نوع پروژه / صنعت"],
+      ["project_scale", "مقیاس / حجم پروژه"],
+      ["services", "خدمات ارائه‌شده توسط پلی‌گام"],
+      ["environment", "شرایط محیطی پروژه"],
+      ["main_problem", "مشکل اصلی پروژه"],
+      ["risk_of_not_solving", "ریسک یا تبعات عدم حل مشکل"],
+      ["previous_condition", "وضعیت پروژه قبل از ورود پلی‌گام"],
+      ["execution_challenges", "چالش‌ها و محدودیت‌های اجرایی پروژه"],
+      ["selected_system", "سیستم یا گروه محصول انتخاب‌شده"],
+      ["reason_for_selection", "دلیل انتخاب محصول / سیستم"],
+      ["technical_layers", "مشخصات فنی لایه‌ها یا اجزای سیستم"],
+      ["execution_method", "روش اجرای کلی"],
+      ["execution_steps", "مراحل اصلی اجرا به ترتیب"],
+      ["special_equipment", "تجهیزات یا روش‌های خاص استفاده‌شده"],
+      ["results_after_execution", "نتایج و عملکرد پس از اجرا"],
+      ["achievement_1", "دستاورد کلیدی اول"],
+      ["achievement_2", "دستاورد کلیدی دوم"],
+      ["achievement_3", "دستاورد کلیدی سوم"]
+    ];
+
+    const form = document.getElementById("projectForm");
+    const steps = Array.from(document.querySelectorAll(".step"));
+    const stepLabel = document.getElementById("stepLabel");
+    const stepTitle = document.getElementById("stepTitle");
+    const progressBar = document.getElementById("progressBar");
+    const formStatus = document.getElementById("formStatus");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const logo = document.getElementById("polygamLogo");
+    const logoBox = document.getElementById("logoBox");
+
+    let currentStep = 0;
+
+    function showStep(index) {
+      steps.forEach((step, stepIndex) => {
+        step.classList.toggle("active", stepIndex === index);
+      });
+
+      currentStep = index;
+      stepLabel.textContent = `مرحله ${index + 1} از ${steps.length}`;
+      stepTitle.textContent = steps[index].dataset.title;
+      progressBar.style.width = `${((index + 1) / steps.length) * 100}%`;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function validateStep(index) {
+      const requiredFields = steps[index].querySelectorAll("[required]");
+
+      for (const field of requiredFields) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          field.focus();
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function validateWholeForm() {
+      for (let index = 0; index < steps.length; index += 1) {
+        if (!validateStep(index)) {
+          showStep(index);
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function setStatus(type, message) {
+      formStatus.className = `form-status show ${type}`;
+      formStatus.textContent = message;
+    }
+
+    function clearStatus() {
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+    }
+
+    function readAnswers() {
+      const answers = {};
+
+      QUESTION_MAP.forEach(([fieldName, questionTitle]) => {
+        const field = form.elements[fieldName];
+        const value = field ? String(field.value || "").trim() : "";
+
+        if (value) {
+          answers[questionTitle] = value;
+        }
+      });
+
+      return answers;
+    }
+
+    function buildBriefText(answers) {
+      const sections = ["# بریف پروژه پلی‌گام"];
+
+      Object.entries(answers).forEach(([question, answer]) => {
+        sections.push(`## ${question}\n${answer}`);
+      });
+
+      return sections.join("\n\n");
+    }
+
+    function createSubmissionId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+
+      return `polygam-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function buildPayload() {
+      const projectBrief = readAnswers();
+
+      return {
+        project_brief: projectBrief,
+        project_brief_text: buildBriefText(projectBrief),
+        metadata: {
+          schema_version: "1.0",
+          source: "polygam-github-form",
+          submitted_at: new Date().toISOString(),
+          submission_id: createSubmissionId()
+        }
+      };
+    }
+
+    function saveDraft() {
+      const draft = {};
+
+      QUESTION_MAP.forEach(([fieldName]) => {
+        const field = form.elements[fieldName];
+
+        if (field) {
+          draft[fieldName] = field.value;
+        }
+      });
+
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+    }
+
+    function restoreDraft() {
+      try {
+        const savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
+
+        if (!savedDraft) {
+          return;
+        }
+
+        const draft = JSON.parse(savedDraft);
+
+        QUESTION_MAP.forEach(([fieldName]) => {
+          const field = form.elements[fieldName];
+
+          if (field && typeof draft[fieldName] === "string") {
+            field.value = draft[fieldName];
+          }
+        });
+      } catch (error) {
+        console.warn("Draft restore failed:", error);
+      }
+    }
+
+    function clearDraft() {
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+    }
+
+    document.querySelectorAll(".next").forEach((button) => {
+      button.addEventListener("click", () => {
+        clearStatus();
+
+        if (validateStep(currentStep) && currentStep < steps.length - 1) {
+          showStep(currentStep + 1);
+        }
+      });
+    });
+
+    document.querySelectorAll(".prev").forEach((button) => {
+      button.addEventListener("click", () => {
+        clearStatus();
+
+        if (currentStep > 0) {
+          showStep(currentStep - 1);
+        }
+      });
+    });
+
+    form.addEventListener("input", saveDraft);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearStatus();
+
+      if (!validateWholeForm()) {
+        return;
+      }
+
+      const originalButtonText = submitButton.textContent;
+      submitButton.disabled = true;
+      submitButton.textContent = "در حال ارسال...";
+      setStatus("loading", "اطلاعات پروژه در حال ارسال به n8n است...");
+
+      try {
+        const response = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(buildPayload())
+        });
+
+        if (!response.ok) {
+          throw new Error(`Webhook returned HTTP ${response.status}`);
+        }
+
+        setStatus(
+          "success",
+          "پروژه با موفقیت ثبت شد و بریف آماده به n8n ارسال شد."
+        );
+
+        form.reset();
+        clearDraft();
+        showStep(0);
+      } catch (error) {
+        console.error("Webhook submission failed:", error);
+
+        setStatus(
+          "error",
+          "ارسال انجام نشد. در n8n روی «Listen for test event» بزنید و دوباره ثبت کنید. اطلاعات واردشده روی همین مرورگر ذخیره شده است."
+        );
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
+    });
+
+    logo.addEventListener("error", () => {
+      logoBox.style.display = "none";
+    });
+
+    restoreDraft();
+    showStep(0);
+  </script>
+</body>
+</html>
